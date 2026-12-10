@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b0b">
+<title>LOVE BET — Tiger Fortune</title>
+<style>
+:root{--gold:#ffd36a;--gold2:#b97919;--red:#a81720;--ink:#100b0b;--panel:#211414;--cream:#fff2cf}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#652019 0,#24100f 42%,#090707 100%);display:flex;justify-content:center;padding:18px 12px 34px}
+.app{width:min(100%,510px)}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.brand{font-weight:1000;letter-spacing:3px;font-size:clamp(23px,7vw,34px);color:var(--gold);text-shadow:0 2px 0 #6d310c,0 0 18px #ffb52d66}.brand small{display:block;font-size:9px;letter-spacing:4px;color:#f6dba0;text-align:center}.pill{border:1px solid #a87935;border-radius:30px;padding:8px 12px;background:#1b1010;color:#f8d98c;font-size:12px}
+.hero{text-align:center;margin:4px 0 13px}.hero h1{margin:0;color:#ffe3a0;font-size:20px;text-shadow:0 2px 6px #000}.hero p{margin:5px 0 0;color:#d9b98b;font-size:12px}
+.machine{border:2px solid #d69b39;border-radius:22px;padding:12px;background:linear-gradient(145deg,#5a1718,#220d10 48%,#4c1712);box-shadow:0 0 0 4px #4c260f,0 15px 35px #0009,inset 0 0 25px #ffcb6330;position:relative}
+.machine:before{content:"";position:absolute;inset:5px;border:1px solid #f2c56a55;border-radius:15px;pointer-events:none}
+.machine-head{text-align:center;color:#ffdb86;font-weight:1000;letter-spacing:2px;font-size:12px;margin:2px 0 10px}
+.reels-wrap{background:linear-gradient(#160b0b,#301212);border:3px solid #e4b85c;border-radius:14px;padding:9px;box-shadow:inset 0 0 18px #000,0 4px 0 #71360f}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;position:relative}
+.reel{height:clamp(88px,24vw,116px);border-radius:9px;background:linear-gradient(180deg,#fff4d7,#f0d49c 48%,#fff0cb);display:flex;align-items:center;justify-content:center;font-size:clamp(42px,12vw,62px);box-shadow:inset 0 5px 10px #9b5c2433,inset 0 -5px 10px #9b5c2433;border:1px solid #ffe9b3;transition:filter .15s}
+.reel.spinning{animation:shake .12s linear infinite;filter:blur(1px)}@keyframes shake{0%{transform:translateY(-3px)}50%{transform:translateY(3px)}100%{transform:translateY(-3px)}}
+.payline{height:3px;background:#ffdf63;box-shadow:0 0 10px #ffb300;position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);opacity:0;pointer-events:none}.payline.show{opacity:1;animation:glow .6s ease-in-out infinite alternate}@keyframes glow{to{filter:brightness(1.8);height:5px}}
+.controls{margin-top:13px;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;align-items:center}.stat{background:#170d0d;border:1px solid #8f6229;border-radius:12px;text-align:center;padding:8px 4px}.stat label{display:block;font-size:10px;color:#d9b77e;text-transform:uppercase;letter-spacing:1px}.stat strong{display:block;font-size:18px;color:#ffe19a;margin-top:2px}
+.spin{border:0;border-radius:14px;background:linear-gradient(#ffe58e,#d58a20);color:#54170d;font-weight:1000;font-size:19px;letter-spacing:1px;padding:15px 8px;box-shadow:0 5px 0 #82440e,0 7px 14px #0008;cursor:pointer}.spin:active{transform:translateY(3px);box-shadow:0 2px 0 #82440e}.spin:disabled{filter:grayscale(.5);opacity:.6}
+.bet-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:13px 0 8px}.bet-row span{font-size:12px;color:#e9c98d}.bet-btn{width:34px;height:32px;border-radius:9px;border:1px solid #a87831;background:#281313;color:#ffe1a0;font-size:20px;font-weight:bold;cursor:pointer}.bet-value{min-width:54px;text-align:center;font-weight:900;color:#ffe39a}
+.message{min-height:32px;text-align:center;margin:8px 0 2px;color:#ffe6a5;font-weight:800;font-size:14px}.message.win{color:#8dff9a;text-shadow:0 0 12px #38e45c}
+.actions{display:flex;gap:8px;margin-top:12px}.secondary{flex:1;background:#251313;border:1px solid #9a6a2b;color:#f5d99c;border-radius:10px;padding:10px;font-weight:700;cursor:pointer}
+.info{margin-top:14px;background:#170e0e;border:1px solid #69431f;border-radius:14px;padding:12px}.info h3{margin:0 0 8px;color:#f9d58c;font-size:13px}.paytable{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px;color:#e6cda2}.paytable div{display:flex;justify-content:space-between;border-bottom:1px dashed #65421e;padding:4px 0}.history{margin-top:12px;background:#170e0e;border:1px solid #69431f;border-radius:14px;padding:12px}.history h3{margin:0 0 8px;font-size:13px;color:#f9d58c}.history-list{font-size:12px;color:#cdb58d;max-height:90px;overflow:auto}.history-list div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #ffffff0c}.foot{text-align:center;color:#987d5c;font-size:10px;margin:14px 0 0;line-height:1.5}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modal.open{display:flex}.modal-card{max-width:350px;background:linear-gradient(145deg,#511a17,#1b0d0d);border:2px solid #e7b84e;border-radius:18px;padding:22px;text-align:center;box-shadow:0 15px 50px #000}.modal-card h2{color:#ffdc82;margin:0 0 8px}.modal-card p{font-size:13px;color:#ead4a9;line-height:1.5}.modal-card button{background:#f1c45f;border:0;border-radius:9px;padding:10px 20px;font-weight:900;color:#4a170e}
+@media(min-width:520px){body{padding-top:28px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><div class="brand">LOVE BET<small>ARCADE • DEMO</small></div><div class="pill">🪙 <span id="balanceTop">1000</span> créditos</div></header>
+  <section class="hero"><h1>🐯 TIGER FORTUNE 🐯</h1><p>Gire os rolos, combine símbolos e acumule créditos fictícios.</p></section>
+  <section class="machine">
+    <div class="machine-head">✦ ✧ FORTUNA DOURADA ✧ ✦</div>
+    <div class="reels-wrap"><div class="reels" id="reels">
+      <div class="reel">🐯</div><div class="reel">🧧</div><div class="reel">🐯</div>
+      <div class="reel">🪙</div><div class="reel">🐯</div><div class="reel">🪙</div>
+      <div class="reel">🔔</div><div class="reel">🍊</div><div class="reel">🔔</div>
+      <div class="payline" id="payline"></div>
+    </div></div>
+    <div class="controls">
+      <div class="stat"><label>Saldo</label><strong id="balance">1000</strong></div>
+      <button class="spin" id="spin">GIRAR</button>
+      <div class="stat"><label>Último prêmio</label><strong id="lastWin">0</strong></div>
+    </div>
+    <div class="bet-row"><span>APOSTA</span><button class="bet-btn" id="minus">−</button><div class="bet-value" id="bet">10</div><button class="bet-btn" id="plus">+</button></div>
+    <div class="message" id="message" aria-live="polite">Boa sorte! Escolha sua aposta e gire.</div>
+    <div class="actions"><button class="secondary" id="sound">🔊 Som: ligado</button><button class="secondary" id="rules">Como jogar</button><button class="secondary" id="reset">Reiniciar</button></div>
+  </section>
+  <section class="info"><h3>🏆 TABELA DE PRÊMIOS — 3 símbolos na linha central</h3><div class="paytable">
+    <div><span>🐯 🐯 🐯 Tigres</span><b>×20</b></div><div><span>🧧 🧧 🧧 Envelopes</span><b>×12</b></div>
+    <div><span>🪙 🪙 🪙 Moedas</span><b>×8</b></div><div><span>🔔 🔔 🔔 Sinos</span><b>×6</b></div>
+    <div><span>🍊 🍊 🍊 Laranjas</span><b>×4</b></div><div><span>Qualquer par</span><b>×1</b></div>
+  </div></section>
+  <section class="history"><h3>📜 ÚLTIMAS JOGADAS</h3><div class="history-list" id="history">Nenhuma jogada ainda.</div></section>
+  <p class="foot">Jogo demonstrativo para entretenimento. Usa somente créditos virtuais sem valor monetário.<br>Não aceita depósitos, saques ou apostas com dinheiro real.</p>
+</main>
+<div class="modal" id="modal"><div class="modal-card"><h2>Como jogar</h2><p>Escolha o valor da aposta e toque em <b>GIRAR</b>. O prêmio é calculado pelos três símbolos da linha do meio. Três símbolos iguais pagam o multiplicador indicado na tabela; dois iguais devolvem 1× a aposta. Tudo usa apenas créditos fictícios.</p><button id="closeModal">Entendi</button></div></div>
+<script>
+(()=>{
+const symbols=["🐯","🧧","🪙","🔔","🍊","💎"];
+const weights=[12,14,22,20,24,8];
+const payout={"🐯":20,"🧧":12,"🪙":8,"🔔":6,"🍊":4,"💎":10};
+let balance=1000,bet=10,busy=false,soundOn=true,history=[];
+const $=id=>document.getElementById(id),reels=[...document.querySelectorAll(".reel")],spin=$("spin");
+function render(){ $("balance").textContent=balance;$("balanceTop").textContent=balance;$("bet").textContent=bet;$("lastWin").textContent=lastWin; }
+let lastWin=0;
+function weighted(){let total=weights.reduce((a,b)=>a+b,0),n=Math.random()*total;for(let i=0;i<symbols.length;i++){n-=weights[i];if(n<=0)return symbols[i]}return symbols[0]}
+function beep(freq=440,duration=.08){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext,ctx=new C(),o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=freq;g.gain.value=.035;o.connect(g);g.connect(ctx.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);o.stop(ctx.currentTime+duration)}catch(e){}}
+function setMessage(t,win=false){$("message").textContent=t;$("message").classList.toggle("win",win)}
+function addHistory(result,prize){history.unshift({result:result.join(" "),prize});history=history.slice(0,8);$("history").innerHTML=history.map(h=>`<div><span>${h.result}</span><b>${h.prize>0?"+"+h.prize:"0"}</b></div>`).join("")}
+function evaluate(row){const [a,b,c]=row;if(a===b&&b===c)return Math.round(bet*(payout[a]||2));if(a===b||b===c||a===c)return bet;return 0}
+async function doSpin(){if(busy)return;if(balance<bet){setMessage("Saldo insuficiente. Reinicie para receber 1.000 créditos.");return}busy=true;spin.disabled=true;$("payline").classList.remove("show");balance-=bet;lastWin=0;render();setMessage("Girando...");beep(240,.1);
+const final=Array.from({length:9},()=>weighted());
+const durations=[850,1250,1650];
+for(let col=0;col<3;col++){for(let r=0;r<3;r++)reels[r*3+col].classList.add("spinning");}
+const started=Date.now();
+await Promise.all(durations.map((d,col)=>new Promise(resolve=>{const tick=setInterval(()=>{for(let r=0;r<3;r++)reels[r*3+col].textContent=weighted()},75);setTimeout(()=>{clearInterval(tick);for(let r=0;r<3;r++){const el=reels[r*3+col];el.textContent=final[r*3+col];el.classList.remove("spinning")}beep(360+col*100,.12);resolve()},d)})));
+const row=[final[3],final[4],final[5]],prize=evaluate(row);lastWin=prize;balance+=prize;render();addHistory(row,prize);
+if(prize>bet){setMessage(`🎉 VOCÊ GANHOU ${prize} CRÉDITOS!`,true);$("payline").classList.add("show");beep(740,.25)}else if(prize>0){setMessage(`Boa! Você recuperou ${prize} créditos.`)}else{setMessage("Não foi dessa vez. Tente outra rodada!")}
+busy=false;spin.disabled=false;
+}
+spin.addEventListener("click",doSpin);
+$("minus").onclick=()=>{if(!busy)bet=Math.max(1,bet-5);render()};
+$("plus").onclick=()=>{if(!busy)bet=Math.min(100,bet+5);render()};
+$("reset").onclick=()=>{if(busy)return;balance=1000;bet=10;lastWin=0;history=[];$("history").textContent="Nenhuma jogada ainda.";$("payline").classList.remove("show");setMessage("Saldo reiniciado. Boa sorte!");render()};
+$("sound").onclick=()=>{soundOn=!soundOn;$("sound").textContent=soundOn?"🔊 Som: ligado":"🔇 Som: desligado";if(soundOn)beep()};
+$("rules").onclick=()=>$("modal").classList.add("open");$("closeModal").onclick=()=>$("modal").classList.remove("open");$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("open")};
+render();
+})();
+</script>
+</body>
+</html>
