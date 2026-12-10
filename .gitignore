@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+*.sql
+!next/migrations/*.sql
+*.log
+logs/
+backups/
+*.bak
+*.zip
+*.7z
+.DS_Store
+backups/database/
+backups/backup_log.txt
