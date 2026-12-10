@@ -1,13 +1,13 @@
 <?php
-funcao checa_login_user()
+function checa_login_user()
 {
-    if (!isset($_SESSION['token_usuarios_encrypted'], $_SESSION["crsf_token_usuarios"])) {
+    if (!isset($_SESSION['token_usuarios_encrypted'], $_SESSION["crsf_token_usuarios"], $_SESSION["anti_crsf_token_usuarios"])) {
         header('Location: ' . $_SESSION['url_base']);
         exit();
     }
 }
 
-if (isset($_SESSION['token_usuarios_encrypted'], $_SESSION["crsf_token_usuarios"])) {
+if (isset($_SESSION['token_usuarios_encrypted'], $_SESSION["crsf_token_usuarios"], $_SESSION["anti_crsf_token_usuarios"])) {
     $view_id_user_decrypted = CRIPT_AES('decrypt', $_SESSION["token_usuarios_encrypted"]);
     $query = "SELECT * FROM usuarios WHERE id = ?";
     $stmt = mysqli_prepare($mysqli, $query);
@@ -15,7 +15,7 @@ if (isset($_SESSION['token_usuarios_encrypted'], $_SESSION["crsf_token_usuarios"
     mysqli_stmt_execute($stmt);
     $result = mysqli_stmt_get_result($stmt);
 
-    if (misc($result)) {
+    if (mysqli_num_rows($result) > 0) {
         $_SESSION['data_user'] = mysqli_fetch_assoc($result);
     }
 }
