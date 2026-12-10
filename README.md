@@ -1,18 +1,19 @@
-# Cassino Demo
+# Cassino — restauração da aplicação original
 
-Demonstração de caça-níquel fictício, feita apenas para entretenimento e estudo de front-end. Não envolve dinheiro real, depósitos, saques ou pagamentos.
+Este repositório está sendo preparado para restaurar a aplicação PHP/MySQL do backup original. **O código genérico de demonstração foi removido.**
 
-## Como executar
+## Estado da restauração
 
-Abra `index.html` no navegador ou publique o repositório com GitHub Pages (Settings → Pages → Deploy from a branch → `main` → `/ (root)`).
+- Runtime planejado: PHP 8.3 + Apache + MySQL 8.4 via Docker Compose.
+- Configuração de banco por variáveis de ambiente.
+- GitHub Pages não executa PHP; a aplicação precisa de VPS/hospedagem com Docker ou PHP/MySQL.
+- O backup original contém código, jogos, imagens, uploads e um dump SQL. O dump, logs, arquivos de configuração com segredos e dados privados não devem ser versionados.
+- O conteúdo integral do backup (incluindo os arquivos binários dos jogos e imagens) ainda precisa ser transferido para este repositório. Os arquivos de infraestrutura aqui não significam que a aplicação original já esteja publicada.
 
-## Recursos
+## Executar quando o código original estiver presente
 
-- Jogo de três rolos com animação simples.
-- Créditos fictícios locais, reiniciáveis.
-- Apostas limitadas e tabela de pagamentos.
-- Layout responsivo para celular.
+Consulte [README-DOCKER.md](README-DOCKER.md).
 
 ## Segurança
 
-Este projeto é somente uma demonstração front-end. Os créditos ficam no navegador e não têm valor monetário.
+Use somente dados fictícios em testes. Não publique credenciais de provedores, tokens, chaves de criptografia, dados de usuários, saldos, transações, dumps SQL ou logs. Configure segredos no ambiente de hospedagem.
