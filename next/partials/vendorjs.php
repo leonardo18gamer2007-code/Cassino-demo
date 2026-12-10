@@ -1,0 +1,1 @@
+<script src="assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
