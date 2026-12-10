@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10101d">
+  <meta name="description" content="Cassino Demo — jogo de caça-níquel fictício para entretenimento.">
+  <title>Fortuna Club — Cassino Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span>FORTUNA<span class="gold"> CLUB</span><small>ARCADE • DEMO</small></span></a>
+    <div class="top-actions"><span class="demo-pill">● MODO DEMO</span><button class="sound-button" id="soundToggle" aria-label="Ativar ou desativar som">♫</button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span></span> SUA SORTE COMEÇA AQUI</div>
+      <h1>GIRE A <span>FORTUNA.</span></h1>
+      <p>Uma experiência de caça-níquel para diversão. Sem dinheiro real.</p>
+    </section>
+    <section class="game-card" aria-label="Jogo de caça-níquel">
+      <div class="game-head"><div><span class="game-kicker">JOGO EXCLUSIVO</span><h2>Fortuna Dourada</h2></div><div class="jackpot"><small>PRÊMIO DEMO</small><strong id="jackpot">2.500</strong></div></div>
+      <div class="machine">
+        <div class="machine-top"><span>✦</span> FORTUNA <b>✦</b></div>
+        <div class="reels" id="reels" aria-live="polite">
+          <div class="reel">🐯</div><div class="reel">🍀</div><div class="reel">💎</div>
+        </div>
+        <div class="machine-bottom">★ &nbsp; BOA SORTE &nbsp; ★</div>
+      </div>
+      <div class="result" id="result" aria-live="polite">Aperte GIRAR para começar!</div>
+      <div class="wallet-row"><div class="wallet"><span class="wallet-icon">◈</span><div><small>SEUS CRÉDITOS</small><strong id="credits">1.000</strong></div></div><button class="reset" id="reset">↻ Reiniciar</button></div>
+      <div class="controls"><div class="bet-control"><label for="bet">SUA APOSTA</label><div class="bet-stepper"><button id="betDown" aria-label="Diminuir aposta">−</button><strong id="bet">10</strong><button id="betUp" aria-label="Aumentar aposta">+</button></div></div><button class="spin" id="spin"><span>GIRAR</span><small>✦ BOA SORTE ✦</small></button></div>
+      <div class="paytable"><div class="paytable-title">TABELA DE PRÊMIOS <span>• DEMONSTRAÇÃO</span></div><div class="payouts"><div><b>🐯 🐯 🐯</b><span>10× aposta</span></div><div><b>💎 💎 💎</b><span>8× aposta</span></div><div><b>🍀 🍀 🍀</b><span>5× aposta</span></div><div><b>3 iguais</b><span>3× aposta</span></div></div></div>
+    </section>
+    <p class="disclaimer">Este é um jogo demonstrativo com créditos fictícios. Não aceita depósitos, não realiza saques e não oferece prêmios em dinheiro.</p>
+  </main>
+  <footer>FORTUNA CLUB <span>—</span> PROJETO DE DEMONSTRAÇÃO</footer>
+  <script src="game.js"></script>
+</body>
+</html>
