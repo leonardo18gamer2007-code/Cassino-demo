@@ -1,0 +1,13 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+*.sql
+!next/migrations/*.sql
+*.log
+logs/
+backups/
+*.7z
+*.zip
+.DS_Store
