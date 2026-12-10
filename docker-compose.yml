@@ -1,0 +1,59 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Defina DB_ROOT_PASSWORD no arquivo .env}
+      MYSQL_DATABASE: ${DB_DATABASE:-alavancabet}
+      MYSQL_USER: ${DB_USERNAME:-alavancabet}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+      TZ: America/Sao_Paulo
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    networks:
+      - cassino
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-alavancabet}
+      DB_USERNAME: ${DB_USERNAME:-alavancabet}
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+      ENCRYPTION_SECRET_KEY: ${ENCRYPTION_SECRET_KEY:-}
+      ENCRYPTION_SECRET_IV: ${ENCRYPTION_SECRET_IV:-}
+      API_SECRET_KEY: ${API_SECRET_KEY:-}
+      TZ: America/Sao_Paulo
+    volumes:
+      - ./:/var/www/html
+    command: >
+      bash -lc "mkdir -p /var/www/html/backups/database /var/www/html/logs /var/www/html/next/logs
+      && touch /var/www/html/logs.json
+      && chown -R www-data:www-data /var/www/html/uploads /var/www/html/callback /var/www/html/backups /var/www/html/logs /var/www/html/next/logs /var/www/html/next/services /var/www/html/siteadmin/upload /var/www/html/skin /var/www/html/game_pictures
+      && chown www-data:www-data /var/www/html/logs.json /var/www/html/config.php
+      && apache2-foreground"
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    networks:
+      - cassino
+
+volumes:
+  mysql_data:
+
+networks:
+  cassino:
+    driver: bridge
