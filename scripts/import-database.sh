@@ -1,30 +1,27 @@
-#!/usr/bin/env sh
+#!/bin/sh
 set -eu
 
-if [ ! -f "dbalanvanca.sql" ]; then
-  echo "ERRO: dbalanvanca.sql não encontrado na raiz do projeto." >&2
-  exit 1
-fi
-if [ ! -f .env ]; then
-  echo "ERRO: .env não encontrado. Copie .env.example e configure as senhas." >&2
+DB_CONTAINER="${DB_CONTAINER:-cassino-db-1}"
+SQL_FILE="${SQL_FILE:-dbalanvanca.sql}"
+
+if [ ! -f "$SQL_FILE" ]; then
+  echo "Arquivo SQL não encontrado: $SQL_FILE" >&2
+  echo "Coloque o dump original na raiz do projeto. Ele não deve ser enviado ao Git." >&2
   exit 1
 fi
 
-set -a
-. ./.env
-set +a
-: "${DB_ROOT_PASSWORD:?Defina DB_ROOT_PASSWORD no .env}"
-: "${DB_DATABASE:=alavancabet}"
-
-echo "Aguardando MySQL..."
-docker compose up -d db
-until docker compose exec -T db mysqladmin ping -h 127.0.0.1 -uroot -p"$DB_ROOT_PASSWORD" --silent >/dev/null 2>&1; do
+echo "Aguardando o MySQL ficar saudável..."
+until docker compose exec -T db sh -c 'mysqladmin ping -h 127.0.0.1 -uroot -p"$MYSQL_ROOT_PASSWORD" --silent' >/dev/null 2>&1; do
   sleep 2
 done
 
-echo "Importando banco..."
-docker compose exec -T db mysql -uroot -p"$DB_ROOT_PASSWORD" "$DB_DATABASE" < dbalanvanca.sql
-if [ -f next/migrations/add_record_big_win_ativo.sql ]; then
-  docker compose exec -T db mysql -uroot -p"$DB_ROOT_PASSWORD" "$DB_DATABASE" < next/migrations/add_record_big_win_ativo.sql
+echo "Importando $SQL_FILE no banco configurado..."
+docker compose exec -T db sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' < "$SQL_FILE"
+
+MIGRATION="next/migrations/add_record_big_win_ativo.sql"
+if [ -f "$MIGRATION" ]; then
+  echo "Aplicando migração $MIGRATION..."
+  docker compose exec -T db sh -c 'exec mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"' < "$MIGRATION"
 fi
+
 echo "Importação concluída."
